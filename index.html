@@ -1,0 +1,1689 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ángeles Café BAR ROCK</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow+Condensed:wght@300;400;600;700&family=Barlow:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --black: #0a0a0a;
+    --dark: #111111;
+    --card-bg: #161616;
+    --border: #2a2a2a;
+    --accent: #c8a84b;
+    --accent2: #e63946;
+    --white: #f0ece3;
+    --muted: #888;
+    --text: #d4cfc4;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--black);
+    color: var(--text);
+    font-family: 'Barlow', sans-serif;
+    font-weight: 300;
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; width: 100%; z-index: 999;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1rem 3rem;
+    background: rgba(10,10,10,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.6rem;
+    letter-spacing: 3px;
+    color: var(--accent);
+    text-decoration: none;
+  }
+  .nav-logo span { color: var(--accent2); }
+  nav ul { display: flex; gap: 2rem; list-style: none; }
+  nav a {
+    color: var(--muted); text-decoration: none;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.85rem; letter-spacing: 2px; text-transform: uppercase;
+    transition: color 0.2s;
+  }
+  nav a:hover, nav a.active { color: var(--accent); }
+  .nav-admin-btn {
+    background: var(--accent2); color: #fff; border: none;
+    padding: 0.5rem 1.2rem; cursor: pointer;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.8rem; letter-spacing: 2px; text-transform: uppercase;
+    transition: opacity 0.2s;
+  }
+  .nav-admin-btn:hover { opacity: 0.85; }
+
+  /* ── VIEWS ── */
+  .view { display: none; }
+  .view.active { display: block; }
+
+  /* ── HERO ── */
+  #hero {
+    height: 100vh; position: relative; overflow: hidden;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .hero-bg {
+    position: absolute; inset: 0;
+    background: url('https://images.unsplash.com/photo-1514525253161-7a46d19cd819?w=1800&q=80') center/cover no-repeat;
+    filter: brightness(0.35);
+  }
+  .hero-overlay {
+    position: absolute; inset: 0;
+    background: linear-gradient(180deg, transparent 40%, var(--black) 100%);
+  }
+  .hero-content {
+    position: relative; text-align: center; padding: 2rem;
+  }
+  .hero-pretitle {
+    font-family: 'Barlow Condensed', sans-serif;
+    letter-spacing: 6px; font-size: 0.9rem;
+    color: var(--accent2); text-transform: uppercase;
+    margin-bottom: 1rem;
+    animation: fadeUp 0.8s ease both;
+  }
+  .hero-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(5rem, 14vw, 12rem);
+    line-height: 0.9;
+    color: var(--white);
+    letter-spacing: 2px;
+    animation: fadeUp 0.9s ease 0.1s both;
+  }
+  .hero-title span { color: var(--accent); }
+  .hero-subtitle {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 1.4rem; letter-spacing: 4px;
+    color: var(--muted); text-transform: uppercase;
+    margin-top: 1rem;
+    animation: fadeUp 1s ease 0.2s both;
+  }
+  .hero-cta {
+    margin-top: 2.5rem;
+    display: flex; gap: 1rem; justify-content: center;
+    animation: fadeUp 1.1s ease 0.3s both;
+  }
+  .btn-primary {
+    background: var(--accent2); color: #fff; border: none;
+    padding: 0.85rem 2.5rem; cursor: pointer;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 1rem; letter-spacing: 3px; text-transform: uppercase;
+    text-decoration: none; transition: transform 0.2s, opacity 0.2s;
+    display: inline-block;
+  }
+  .btn-primary:hover { transform: translateY(-2px); opacity: 0.9; }
+  .btn-outline {
+    background: transparent; color: var(--accent); border: 1px solid var(--accent);
+    padding: 0.85rem 2.5rem; cursor: pointer;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 1rem; letter-spacing: 3px; text-transform: uppercase;
+    text-decoration: none; transition: all 0.2s; display: inline-block;
+  }
+  .btn-outline:hover { background: var(--accent); color: var(--black); }
+  .scroll-hint {
+    position: absolute; bottom: 2rem; left: 50%; transform: translateX(-50%);
+    display: flex; flex-direction: column; align-items: center; gap: 0.5rem;
+    animation: pulse 2s ease infinite;
+  }
+  .scroll-hint span {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.7rem; letter-spacing: 3px; color: var(--muted); text-transform: uppercase;
+  }
+  .scroll-line { width: 1px; height: 40px; background: var(--muted); }
+
+  /* ── BANNER SECTION ── */
+  .section { padding: 6rem 3rem; }
+  .section-label {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.75rem; letter-spacing: 5px; text-transform: uppercase;
+    color: var(--accent); margin-bottom: 1rem;
+  }
+  .section-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(2.5rem, 5vw, 4rem);
+    color: var(--white); line-height: 1;
+  }
+  .banner-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2px; margin-top: 3rem;
+  }
+  .banner-item {
+    position: relative; overflow: hidden;
+    aspect-ratio: 16/9; cursor: pointer;
+  }
+  .banner-item.tall { aspect-ratio: 9/10; }
+  .banner-item img {
+    width: 100%; height: 100%; object-fit: cover;
+    transition: transform 0.6s ease, filter 0.6s ease;
+    filter: brightness(0.6);
+  }
+  .banner-item:hover img { transform: scale(1.05); filter: brightness(0.4); }
+  .banner-text {
+    position: absolute; bottom: 0; left: 0; right: 0;
+    padding: 2rem;
+    background: linear-gradient(0deg, rgba(10,10,10,0.9) 0%, transparent 100%);
+  }
+  .banner-text h3 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2rem; color: var(--white); letter-spacing: 2px;
+  }
+  .banner-text p {
+    font-size: 0.85rem; color: var(--muted); margin-top: 0.3rem;
+    font-family: 'Barlow Condensed', sans-serif; letter-spacing: 1px;
+  }
+  .banner-edit-btn {
+    position: absolute; top: 1rem; right: 1rem;
+    background: var(--accent); color: var(--black); border: none;
+    padding: 0.3rem 0.8rem; cursor: pointer;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.7rem; letter-spacing: 2px; text-transform: uppercase;
+    opacity: 0; transition: opacity 0.2s;
+  }
+  .banner-item:hover .banner-edit-btn { opacity: 1; }
+
+  /* ── MARQUEE ── */
+  .marquee-wrap {
+    overflow: hidden; border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    padding: 1.2rem 0;
+    background: var(--dark);
+  }
+  .marquee-track {
+    display: flex; gap: 3rem; width: max-content;
+    animation: marquee 20s linear infinite;
+  }
+  .marquee-item {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.85rem; letter-spacing: 4px; text-transform: uppercase;
+    color: var(--muted); white-space: nowrap;
+  }
+  .marquee-item .dot { color: var(--accent2); margin-right: 3rem; }
+
+  /* ── ABOUT ── */
+  .about-grid {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 5rem; align-items: center;
+    max-width: 1200px; margin: 3rem auto 0;
+  }
+  .about-img {
+    position: relative;
+  }
+  .about-img img {
+    width: 100%; aspect-ratio: 4/5; object-fit: cover; filter: brightness(0.8);
+  }
+  .about-img-badge {
+    position: absolute; top: -1.5rem; right: -1.5rem;
+    background: var(--accent2); color: #fff;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.2rem; letter-spacing: 2px;
+    width: 90px; height: 90px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    text-align: center; line-height: 1.1; padding: 0.5rem;
+  }
+  .about-text { padding-right: 2rem; }
+  .about-text p {
+    line-height: 1.8; color: var(--muted); margin-top: 1.5rem; font-size: 1rem;
+  }
+  .about-stats {
+    display: flex; gap: 2.5rem; margin-top: 2.5rem;
+  }
+  .stat-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 3rem; color: var(--accent); display: block; line-height: 1;
+  }
+  .stat-label {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.8rem; letter-spacing: 2px; text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  /* ── MENU PREVIEW ── */
+  #menu { background: var(--dark); }
+  .menu-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 1px; margin-top: 3rem;
+  }
+  .menu-card {
+    position: relative; overflow: hidden;
+    aspect-ratio: 3/4;
+  }
+  .menu-card img {
+    width: 100%; height: 100%; object-fit: cover;
+    filter: brightness(0.55); transition: transform 0.5s, filter 0.5s;
+  }
+  .menu-card:hover img { transform: scale(1.08); filter: brightness(0.35); }
+  .menu-card-body {
+    position: absolute; bottom: 0; left: 0; right: 0;
+    padding: 1.5rem;
+    background: linear-gradient(0deg, rgba(0,0,0,0.95) 0%, transparent 100%);
+  }
+  .menu-card-cat {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.7rem; letter-spacing: 3px; text-transform: uppercase;
+    color: var(--accent2);
+  }
+  .menu-card-name {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.8rem; color: var(--white); letter-spacing: 1px;
+  }
+  .menu-card-price {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 1.1rem; color: var(--accent); font-weight: 600;
+  }
+
+  /* ── EVENTS ── */
+  .events-list { margin-top: 3rem; max-width: 900px; }
+  .event-item {
+    display: grid; grid-template-columns: 80px 1fr auto;
+    gap: 2rem; align-items: center;
+    padding: 1.5rem 0; border-bottom: 1px solid var(--border);
+    transition: background 0.2s;
+  }
+  .event-date {
+    text-align: center;
+  }
+  .event-day {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2.5rem; color: var(--accent); line-height: 1;
+  }
+  .event-month {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.75rem; letter-spacing: 2px; text-transform: uppercase;
+    color: var(--muted);
+  }
+  .event-info h4 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 1.3rem; font-weight: 600; color: var(--white);
+    letter-spacing: 1px;
+  }
+  .event-info p { font-size: 0.85rem; color: var(--muted); margin-top: 0.3rem; }
+  .event-tag {
+    background: var(--accent2); color: #fff;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.7rem; letter-spacing: 2px; text-transform: uppercase;
+    padding: 0.25rem 0.7rem;
+  }
+  .event-tag.free { background: var(--accent); color: var(--black); }
+
+  /* ── REVIEWS ── */
+  #reviews { background: var(--dark); }
+  .reviews-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem; margin-top: 3rem;
+  }
+  .review-card {
+    background: var(--card-bg); border: 1px solid var(--border);
+    padding: 1.75rem; position: relative;
+  }
+  .review-stars { color: var(--accent); font-size: 1rem; letter-spacing: 2px; }
+  .review-text {
+    font-size: 0.95rem; color: var(--muted);
+    line-height: 1.75; margin-top: 1rem; font-style: italic;
+  }
+  .review-author {
+    display: flex; align-items: center; gap: 0.75rem; margin-top: 1.5rem;
+  }
+  .review-avatar {
+    width: 40px; height: 40px; border-radius: 50%;
+    background: var(--accent2); display: flex; align-items: center; justify-content: center;
+    font-family: 'Bebas Neue', sans-serif; font-size: 1.1rem; color: #fff;
+  }
+  .review-author-name {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.95rem; font-weight: 600; color: var(--white); letter-spacing: 1px;
+  }
+  .review-source { font-size: 0.75rem; color: var(--muted); }
+  .review-big-quote {
+    position: absolute; top: 1rem; right: 1.5rem;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 5rem; color: var(--border); line-height: 1;
+  }
+
+  /* ── GALLERY ── */
+  .gallery-strip {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 2px; margin-top: 3rem;
+  }
+  .gallery-item {
+    aspect-ratio: 1/1; overflow: hidden;
+  }
+  .gallery-item img {
+    width: 100%; height: 100%; object-fit: cover;
+    filter: brightness(0.7) saturate(0.8);
+    transition: all 0.4s;
+  }
+  .gallery-item:hover img { filter: brightness(1) saturate(1.2); transform: scale(1.06); }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--dark); border-top: 1px solid var(--border);
+    padding: 4rem 3rem;
+    display: grid; grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 3rem;
+  }
+  .footer-logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2rem; letter-spacing: 3px; color: var(--accent);
+  }
+  .footer-logo span { color: var(--accent2); }
+  .footer-desc { color: var(--muted); font-size: 0.9rem; line-height: 1.7; margin-top: 1rem; }
+  .footer-col h5 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.8rem; letter-spacing: 3px; text-transform: uppercase;
+    color: var(--accent); margin-bottom: 1rem;
+  }
+  .footer-col a, .footer-col p {
+    display: block; color: var(--muted); text-decoration: none;
+    font-size: 0.9rem; margin-bottom: 0.5rem; transition: color 0.2s;
+  }
+  .footer-col a:hover { color: var(--white); }
+  .footer-bottom {
+    background: var(--black); border-top: 1px solid var(--border);
+    padding: 1rem 3rem;
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  .footer-bottom p { font-size: 0.8rem; color: var(--muted); }
+
+  /* ── ADMIN PANEL ── */
+  #admin-panel {
+    min-height: 100vh; padding-top: 5rem;
+    background: var(--black);
+  }
+  .admin-layout {
+    display: grid; grid-template-columns: 220px 1fr;
+    min-height: calc(100vh - 5rem);
+  }
+  .admin-sidebar {
+    background: var(--dark); border-right: 1px solid var(--border);
+    padding: 2rem 0;
+  }
+  .admin-sidebar-title {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.7rem; letter-spacing: 4px; text-transform: uppercase;
+    color: var(--muted); padding: 0 1.5rem; margin-bottom: 1.5rem;
+  }
+  .sidebar-link {
+    display: flex; align-items: center; gap: 0.75rem;
+    padding: 0.75rem 1.5rem; cursor: pointer;
+    color: var(--muted); font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.95rem; letter-spacing: 1px;
+    border-left: 3px solid transparent;
+    transition: all 0.2s; text-decoration: none;
+  }
+  .sidebar-link:hover { color: var(--white); background: rgba(255,255,255,0.03); }
+  .sidebar-link.active {
+    color: var(--accent); border-left-color: var(--accent);
+    background: rgba(200,168,75,0.07);
+  }
+  .sidebar-icon { font-size: 1.1rem; }
+  .admin-content { padding: 2.5rem 3rem; }
+  .admin-header {
+    display: flex; justify-content: space-between; align-items: center;
+    margin-bottom: 2rem;
+  }
+  .admin-page-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2.2rem; color: var(--white); letter-spacing: 2px;
+  }
+  .admin-section { display: none; }
+  .admin-section.active { display: block; }
+
+  /* DASHBOARD ── */
+  .kpi-grid {
+    display: grid; grid-template-columns: repeat(4, 1fr);
+    gap: 1rem; margin-bottom: 2.5rem;
+  }
+  .kpi-card {
+    background: var(--card-bg); border: 1px solid var(--border);
+    padding: 1.5rem;
+  }
+  .kpi-label {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.7rem; letter-spacing: 3px; text-transform: uppercase;
+    color: var(--muted);
+  }
+  .kpi-value {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2.5rem; color: var(--white); margin-top: 0.3rem; line-height: 1;
+  }
+  .kpi-sub { font-size: 0.8rem; color: var(--muted); margin-top: 0.3rem; }
+  .kpi-sub.up { color: #4caf50; }
+  .kpi-sub.down { color: var(--accent2); }
+
+  /* TABLE ── */
+  .admin-table { width: 100%; border-collapse: collapse; }
+  .admin-table th {
+    text-align: left; padding: 0.75rem 1rem;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.75rem; letter-spacing: 3px; text-transform: uppercase;
+    color: var(--muted); border-bottom: 1px solid var(--border);
+  }
+  .admin-table td {
+    padding: 0.85rem 1rem; border-bottom: 1px solid var(--border);
+    font-size: 0.9rem; color: var(--text);
+  }
+  .admin-table tr:hover td { background: rgba(255,255,255,0.03); }
+  .status-badge {
+    display: inline-block; padding: 0.2rem 0.6rem;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.7rem; letter-spacing: 2px; text-transform: uppercase;
+  }
+  .status-badge.open { background: rgba(76,175,80,0.15); color: #4caf50; }
+  .status-badge.closed { background: rgba(230,57,70,0.15); color: var(--accent2); }
+  .status-badge.pending { background: rgba(200,168,75,0.15); color: var(--accent); }
+  .admin-btn {
+    background: var(--accent); color: var(--black); border: none;
+    padding: 0.5rem 1.2rem; cursor: pointer;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.8rem; letter-spacing: 2px; text-transform: uppercase;
+    transition: opacity 0.2s;
+  }
+  .admin-btn:hover { opacity: 0.85; }
+  .admin-btn.danger { background: var(--accent2); color: #fff; }
+  .admin-btn.outline {
+    background: transparent; color: var(--accent);
+    border: 1px solid var(--accent);
+  }
+  .admin-input {
+    background: var(--card-bg); border: 1px solid var(--border);
+    color: var(--text); padding: 0.6rem 1rem; font-family: 'Barlow', sans-serif;
+    font-size: 0.9rem; width: 100%;
+  }
+  .admin-input:focus { outline: none; border-color: var(--accent); }
+  .admin-label {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.75rem; letter-spacing: 2px; text-transform: uppercase;
+    color: var(--muted); display: block; margin-bottom: 0.4rem;
+  }
+  .form-group { margin-bottom: 1.2rem; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .admin-card {
+    background: var(--card-bg); border: 1px solid var(--border);
+    padding: 1.75rem; margin-bottom: 1.5rem;
+  }
+  .admin-card-title {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 1rem; letter-spacing: 2px; text-transform: uppercase;
+    color: var(--white); margin-bottom: 1.25rem;
+  }
+
+  /* BANNER EDITOR ── */
+  .banner-editor-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem;
+  }
+  .banner-preview {
+    position: relative; aspect-ratio: 16/9; overflow: hidden;
+    border: 1px solid var(--border);
+  }
+  .banner-preview img {
+    width: 100%; height: 100%; object-fit: cover; filter: brightness(0.6);
+  }
+  .banner-preview-text {
+    position: absolute; bottom: 1rem; left: 1rem;
+  }
+  .banner-preview-text h4 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.5rem; color: #fff; letter-spacing: 1px;
+  }
+  .banner-preview-text p { font-size: 0.8rem; color: rgba(255,255,255,0.7); }
+
+  /* CAJA ── */
+  .caja-layout {
+    display: grid; grid-template-columns: 1fr 350px; gap: 1.5rem;
+  }
+  .product-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.75rem;
+  }
+  .product-btn {
+    background: var(--card-bg); border: 1px solid var(--border);
+    color: var(--text); padding: 1rem; cursor: pointer;
+    text-align: left; transition: all 0.2s;
+    font-family: 'Barlow', sans-serif;
+  }
+  .product-btn:hover { border-color: var(--accent); background: rgba(200,168,75,0.08); }
+  .product-btn-name {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.95rem; font-weight: 600; color: var(--white);
+    letter-spacing: 0.5px;
+  }
+  .product-btn-price { font-size: 1.1rem; color: var(--accent); margin-top: 0.3rem; }
+  .product-btn-cat {
+    font-size: 0.7rem; letter-spacing: 2px; text-transform: uppercase;
+    color: var(--muted); margin-top: 0.2rem;
+  }
+  .ticket {
+    background: var(--card-bg); border: 1px solid var(--border);
+    padding: 1.5rem; position: sticky; top: 6rem;
+  }
+  .ticket-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.5rem; color: var(--white); letter-spacing: 2px;
+    border-bottom: 1px dashed var(--border); padding-bottom: 0.75rem; margin-bottom: 1rem;
+  }
+  .ticket-items { min-height: 200px; }
+  .ticket-item {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 0.5rem 0; border-bottom: 1px solid var(--border);
+    font-size: 0.9rem;
+  }
+  .ticket-item-name { color: var(--text); flex: 1; }
+  .ticket-item-qty {
+    display: flex; align-items: center; gap: 0.4rem;
+    font-family: 'Barlow Condensed', sans-serif; color: var(--muted);
+  }
+  .qty-btn {
+    background: var(--border); color: var(--text); border: none;
+    width: 22px; height: 22px; cursor: pointer; font-size: 0.9rem;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .ticket-item-price { color: var(--accent); font-weight: 600; min-width: 70px; text-align: right; }
+  .ticket-total {
+    display: flex; justify-content: space-between;
+    padding: 1rem 0 0.5rem; border-top: 2px solid var(--accent);
+    margin-top: 0.75rem;
+  }
+  .ticket-total-label {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.3rem; color: var(--white); letter-spacing: 2px;
+  }
+  .ticket-total-value {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.5rem; color: var(--accent); letter-spacing: 1px;
+  }
+  .pay-methods {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; margin-top: 1rem;
+  }
+  .pay-btn {
+    padding: 0.6rem; background: var(--border); color: var(--text); border: none;
+    cursor: pointer; font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.8rem; letter-spacing: 2px; text-transform: uppercase;
+    transition: all 0.2s;
+  }
+  .pay-btn:hover, .pay-btn.selected { background: var(--accent); color: var(--black); }
+  .cobrar-btn {
+    width: 100%; padding: 1rem; margin-top: 0.75rem;
+    background: var(--accent2); color: #fff; border: none;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.4rem; letter-spacing: 3px; cursor: pointer;
+    transition: opacity 0.2s;
+  }
+  .cobrar-btn:hover { opacity: 0.85; }
+  .caja-cats {
+    display: flex; gap: 0.5rem; margin-bottom: 1rem; flex-wrap: wrap;
+  }
+  .cat-btn {
+    background: var(--card-bg); border: 1px solid var(--border);
+    color: var(--muted); padding: 0.35rem 0.9rem; cursor: pointer;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.8rem; letter-spacing: 2px; text-transform: uppercase;
+    transition: all 0.2s;
+  }
+  .cat-btn:hover, .cat-btn.active { background: var(--accent2); color: #fff; border-color: var(--accent2); }
+  .ticket-empty {
+    color: var(--muted); font-size: 0.9rem; text-align: center;
+    padding: 3rem 0; font-style: italic;
+  }
+
+  /* MODAL ── */
+  .modal-overlay {
+    position: fixed; inset: 0; background: rgba(0,0,0,0.8);
+    z-index: 9999; display: flex; align-items: center; justify-content: center;
+    display: none;
+  }
+  .modal-overlay.open { display: flex; }
+  .modal {
+    background: var(--dark); border: 1px solid var(--border);
+    padding: 2rem; width: 480px; max-width: 95%;
+  }
+  .modal-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.8rem; color: var(--white); letter-spacing: 2px;
+    margin-bottom: 1.5rem;
+  }
+  .modal-actions { display: flex; gap: 0.75rem; margin-top: 1.5rem; justify-content: flex-end; }
+
+  /* TOAST ── */
+  .toast {
+    position: fixed; bottom: 2rem; right: 2rem; z-index: 10000;
+    background: var(--dark); border: 1px solid var(--accent);
+    color: var(--text); padding: 1rem 1.5rem;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.95rem; letter-spacing: 1px;
+    transform: translateY(4rem); opacity: 0;
+    transition: all 0.3s;
+  }
+  .toast.show { transform: translateY(0); opacity: 1; }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+  @keyframes pulse {
+    0%, 100% { opacity: 0.5; } 50% { opacity: 1; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-logo" href="#" onclick="showView('site')">ÁNGELES<span>●</span>CAFÉ</a>
+  <ul id="site-nav">
+    <li><a href="#about" onclick="showView('site')">Nosotros</a></li>
+    <li><a href="#menu" onclick="showView('site')">Menú</a></li>
+    <li><a href="#events" onclick="showView('site')">Eventos</a></li>
+    <li><a href="#reviews" onclick="showView('site')">Reseñas</a></li>
+    <li><a href="#gallery" onclick="showView('site')">Galería</a></li>
+  </ul>
+  <button class="nav-admin-btn" onclick="showView('admin')">⚙ Admin</button>
+</nav>
+
+<!-- ═══════════════════════════ SITE VIEW ═══════════════════════════ -->
+<div id="view-site" class="view active">
+
+  <!-- HERO -->
+  <section id="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      <p class="hero-pretitle" id="hero-pretitle">Bogotá, Colombia · Desde 2009</p>
+      <h1 class="hero-title" id="hero-title">ÁNGELES<br><span>CAFÉ</span></h1>
+      <p class="hero-subtitle" id="hero-subtitle">Bar · Rock · Vida Nocturna</p>
+      <div class="hero-cta">
+        <a href="#menu" class="btn-primary">Ver Menú</a>
+        <a href="#events" class="btn-outline">Próximos Eventos</a>
+      </div>
+    </div>
+    <div class="scroll-hint">
+      <span>Scroll</span>
+      <div class="scroll-line"></div>
+    </div>
+  </section>
+
+  <!-- MARQUEE -->
+  <div class="marquee-wrap">
+    <div class="marquee-track" id="marquee-track">
+      <span class="marquee-item"><span class="dot">◆</span>Rock en Vivo</span>
+      <span class="marquee-item"><span class="dot">◆</span>Cervezas Artesanales</span>
+      <span class="marquee-item"><span class="dot">◆</span>Cocteles Únicos</span>
+      <span class="marquee-item"><span class="dot">◆</span>Noches de Blues</span>
+      <span class="marquee-item"><span class="dot">◆</span>Café de Origen</span>
+      <span class="marquee-item"><span class="dot">◆</span>Ambiance Oscuro</span>
+      <span class="marquee-item"><span class="dot">◆</span>Rock en Vivo</span>
+      <span class="marquee-item"><span class="dot">◆</span>Cervezas Artesanales</span>
+      <span class="marquee-item"><span class="dot">◆</span>Cocteles Únicos</span>
+      <span class="marquee-item"><span class="dot">◆</span>Noches de Blues</span>
+      <span class="marquee-item"><span class="dot">◆</span>Café de Origen</span>
+      <span class="marquee-item"><span class="dot">◆</span>Ambiance Oscuro</span>
+    </div>
+  </div>
+
+  <!-- BANNERS -->
+  <section class="section" id="banners">
+    <p class="section-label">Nuestros Espacios</p>
+    <h2 class="section-title" id="banners-title">VIVE LA<br>EXPERIENCIA</h2>
+    <div class="banner-grid" id="banner-grid">
+      <div class="banner-item" id="banner-0">
+        <img src="https://images.unsplash.com/photo-1470225620780-dba8ba36b745?w=900&q=80" alt="Live Rock">
+        <div class="banner-text">
+          <h3 id="b0-title">ROCK EN VIVO</h3>
+          <p id="b0-desc">Bandas locales e internacionales cada fin de semana</p>
+        </div>
+        <button class="banner-edit-btn" onclick="openBannerModal(0)">✎ Editar</button>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:2px;">
+        <div class="banner-item" id="banner-1" style="aspect-ratio:16/8;">
+          <img src="https://images.unsplash.com/photo-1559181567-c3190ca9d622?w=900&q=80" alt="Bar">
+          <div class="banner-text">
+            <h3 id="b1-title">BAR COMPLETO</h3>
+            <p id="b1-desc">Tragos, cócteles y la mejor cerveza artesanal</p>
+          </div>
+          <button class="banner-edit-btn" onclick="openBannerModal(1)">✎ Editar</button>
+        </div>
+        <div class="banner-item" id="banner-2" style="aspect-ratio:16/8;">
+          <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=900&q=80" alt="Café">
+          <div class="banner-text">
+            <h3 id="b2-title">CAFÉ DE ESPECIALIDAD</h3>
+            <p id="b2-desc">Granos de origen colombiano, preparados con amor</p>
+          </div>
+          <button class="banner-edit-btn" onclick="openBannerModal(2)">✎ Editar</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="section" id="about" style="background:var(--dark);">
+    <div class="about-grid">
+      <div class="about-img">
+        <img src="https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?w=800&q=80" alt="Interior Ángeles Café">
+        <div class="about-img-badge">15+<br>AÑOS</div>
+      </div>
+      <div class="about-text">
+        <p class="section-label">Nuestra Historia</p>
+        <h2 class="section-title">UN REFUGIO<br>PARA EL ROCK</h2>
+        <p>Ángeles Café nació en el corazón de Bogotá como un espacio donde la música rock, el café de especialidad y la cultura alternativa se encuentran. Más que un bar, somos una comunidad.</p>
+        <p>Desde el 2009 hemos sido escenario de incontables noches épicas, bandas emergentes y momentos que se quedan grabados en la memoria colectiva de nuestra ciudad.</p>
+        <div class="about-stats">
+          <div>
+            <span class="stat-num">15+</span>
+            <span class="stat-label">Años de historia</span>
+          </div>
+          <div>
+            <span class="stat-num">200+</span>
+            <span class="stat-label">Bandas en tarima</span>
+          </div>
+          <div>
+            <span class="stat-num">4.9</span>
+            <span class="stat-label">Calificación Google</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MENU PREVIEW -->
+  <section class="section" id="menu">
+    <p class="section-label">Lo que servimos</p>
+    <h2 class="section-title">NUESTRO MENÚ</h2>
+    <div class="menu-grid">
+      <div class="menu-card">
+        <img src="https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?w=600&q=80" alt="Café">
+        <div class="menu-card-body">
+          <p class="menu-card-cat">Bebidas Calientes</p>
+          <p class="menu-card-name">ESPRESSO DOBLE</p>
+          <p class="menu-card-price">$6.500</p>
+        </div>
+      </div>
+      <div class="menu-card">
+        <img src="https://images.unsplash.com/photo-1565958011703-44f9829ba187?w=600&q=80" alt="Cocteles">
+        <div class="menu-card-body">
+          <p class="menu-card-cat">Cócteles</p>
+          <p class="menu-card-name">DARK ANGEL</p>
+          <p class="menu-card-price">$28.000</p>
+        </div>
+      </div>
+      <div class="menu-card">
+        <img src="https://images.unsplash.com/photo-1551024709-8f23befc6f87?w=600&q=80" alt="Cervezas">
+        <div class="menu-card-body">
+          <p class="menu-card-cat">Cervezas</p>
+          <p class="menu-card-name">STOUT ARTESANAL</p>
+          <p class="menu-card-price">$18.000</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EVENTS -->
+  <section class="section" id="events" style="background:var(--dark);">
+    <p class="section-label">Agenda</p>
+    <h2 class="section-title">PRÓXIMOS<br>EVENTOS</h2>
+    <div class="events-list" id="events-list">
+      <div class="event-item">
+        <div class="event-date"><div class="event-day">14</div><div class="event-month">Jun</div></div>
+        <div class="event-info">
+          <h4>Noche de Blues &amp; Rock Clásico</h4>
+          <p>The Void Machines + DJ Sombra · Puertas: 8PM</p>
+        </div>
+        <span class="event-tag">$20.000</span>
+      </div>
+      <div class="event-item">
+        <div class="event-date"><div class="event-day">21</div><div class="event-month">Jun</div></div>
+        <div class="event-info">
+          <h4>Open Mic - Solsticio de Rock</h4>
+          <p>Noche abierta para artistas locales · Puertas: 7PM</p>
+        </div>
+        <span class="event-tag free">GRATIS</span>
+      </div>
+      <div class="event-item">
+        <div class="event-date"><div class="event-day">28</div><div class="event-month">Jun</div></div>
+        <div class="event-info">
+          <h4>Tributando a Led Zeppelin</h4>
+          <p>Zeppelin Reborn · Show de 3 horas · Puertas: 9PM</p>
+        </div>
+        <span class="event-tag">$35.000</span>
+      </div>
+      <div class="event-item">
+        <div class="event-date"><div class="event-day">05</div><div class="event-month">Jul</div></div>
+        <div class="event-info">
+          <h4>Festival Cerveza &amp; Rock</h4>
+          <p>8 Bandas · 12 Cervezas Artesanales · Todo el día</p>
+        </div>
+        <span class="event-tag">$45.000</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- REVIEWS -->
+  <section class="section" id="reviews">
+    <p class="section-label">Lo que dicen</p>
+    <h2 class="section-title">RESEÑAS</h2>
+    <div class="reviews-grid" id="reviews-grid">
+      <div class="review-card">
+        <div class="review-big-quote">"</div>
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">El mejor bar rock de Bogotá sin duda. El ambiente es increíble, la música en vivo es de primera y el café es espectacular. Un lugar que tienes que visitar.</p>
+        <div class="review-author">
+          <div class="review-avatar">CR</div>
+          <div>
+            <p class="review-author-name">Carlos Rodríguez</p>
+            <p class="review-source">Google Reviews</p>
+          </div>
+        </div>
+      </div>
+      <div class="review-card">
+        <div class="review-big-quote">"</div>
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">Fui por primera vez en un concierto de blues y quedé enamorada. La atención del personal es excelente y los cócteles son muy creativos. ¡Volveré pronto!</p>
+        <div class="review-author">
+          <div class="review-avatar" style="background:var(--accent);">PM</div>
+          <div>
+            <p class="review-author-name">Paula Morales</p>
+            <p class="review-source">TripAdvisor</p>
+          </div>
+        </div>
+      </div>
+      <div class="review-card">
+        <div class="review-big-quote">"</div>
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">Un lugar con alma. Aquí el rock no es decoración, es religión. Las noches de viernes son legendarias. Llevo 7 años siendo cliente habitual y nunca decepciona.</p>
+        <div class="review-author">
+          <div class="review-avatar" style="background:#4caf50;color:#111;">JV</div>
+          <div>
+            <p class="review-author-name">Jorge Valencia</p>
+            <p class="review-source">Google Reviews</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- GALLERY -->
+  <section class="section" id="gallery" style="background:var(--dark);">
+    <p class="section-label">Momentos</p>
+    <h2 class="section-title">GALERÍA</h2>
+    <div class="gallery-strip">
+      <div class="gallery-item"><img src="https://images.unsplash.com/photo-1516450360452-9312f5e86fc7?w=400&q=80" alt=""></div>
+      <div class="gallery-item"><img src="https://images.unsplash.com/photo-1468359601543-843bfaef291a?w=400&q=80" alt=""></div>
+      <div class="gallery-item"><img src="https://images.unsplash.com/photo-1527529482837-4698179dc6ce?w=400&q=80" alt=""></div>
+      <div class="gallery-item"><img src="https://images.unsplash.com/photo-1571266028253-6c78fe3b92ea?w=400&q=80" alt=""></div>
+      <div class="gallery-item"><img src="https://images.unsplash.com/photo-1574391884720-bbc3740c59d1?w=400&q=80" alt=""></div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div>
+      <div class="footer-logo">ÁNGELES<span>●</span>CAFÉ</div>
+      <p class="footer-desc">Tu refugio de rock en Bogotá. Música en vivo, café de especialidad y la mejor cerveza artesanal desde 2009.</p>
+    </div>
+    <div class="footer-col">
+      <h5>Explorar</h5>
+      <a href="#menu">Menú</a>
+      <a href="#events">Eventos</a>
+      <a href="#gallery">Galería</a>
+      <a href="#reviews">Reseñas</a>
+    </div>
+    <div class="footer-col">
+      <h5>Contacto</h5>
+      <p>📍 Calle 93 #15-32, Bogotá</p>
+      <p>📞 +57 1 234 5678</p>
+      <p>✉ hola@angelescafe.co</p>
+    </div>
+    <div class="footer-col">
+      <h5>Horarios</h5>
+      <p>Mar–Jue: 4PM – 12AM</p>
+      <p>Vie–Sáb: 4PM – 3AM</p>
+      <p>Dom: 2PM – 10PM</p>
+    </div>
+  </footer>
+  <div class="footer-bottom">
+    <p>© 2025 Ángeles Café Bar Rock · Bogotá</p>
+    <p style="color:var(--accent);">Hecho con ♥ y mucho rock</p>
+  </div>
+
+</div><!-- /view-site -->
+
+<!-- ═══════════════════════════ ADMIN VIEW ═══════════════════════════ -->
+<div id="view-admin" class="view">
+  <div id="admin-panel">
+    <div class="admin-layout">
+
+      <!-- SIDEBAR -->
+      <aside class="admin-sidebar">
+        <p class="admin-sidebar-title">Panel Admin</p>
+        <a class="sidebar-link active" onclick="switchAdmin('dashboard')" href="#">
+          <span class="sidebar-icon">📊</span> Dashboard
+        </a>
+        <a class="sidebar-link" onclick="switchAdmin('caja')" href="#">
+          <span class="sidebar-icon">💰</span> Caja
+        </a>
+        <a class="sidebar-link" onclick="switchAdmin('banners')" href="#">
+          <span class="sidebar-icon">🖼</span> Banners
+        </a>
+        <a class="sidebar-link" onclick="switchAdmin('eventos')" href="#">
+          <span class="sidebar-icon">🎸</span> Eventos
+        </a>
+        <a class="sidebar-link" onclick="switchAdmin('productos')" href="#">
+          <span class="sidebar-icon">🍺</span> Productos
+        </a>
+        <a class="sidebar-link" onclick="switchAdmin('resenas')" href="#">
+          <span class="sidebar-icon">⭐</span> Reseñas
+        </a>
+        <div style="height:2rem;"></div>
+        <a class="sidebar-link" onclick="showView('site')" href="#">
+          <span class="sidebar-icon">←</span> Ver Sitio
+        </a>
+      </aside>
+
+      <!-- MAIN CONTENT -->
+      <main class="admin-content">
+
+        <!-- DASHBOARD -->
+        <div class="admin-section active" id="sec-dashboard">
+          <div class="admin-header">
+            <h2 class="admin-page-title">DASHBOARD</h2>
+            <span style="font-family:'Barlow Condensed',sans-serif;font-size:0.8rem;letter-spacing:2px;color:var(--muted);">HOY: MIÉRCOLES 4 JUN 2025</span>
+          </div>
+          <div class="kpi-grid">
+            <div class="kpi-card">
+              <p class="kpi-label">Ventas Hoy</p>
+              <p class="kpi-value" id="kpi-ventas">$0</p>
+              <p class="kpi-sub up" id="kpi-ventas-sub">↑ Desde el último turno</p>
+            </div>
+            <div class="kpi-card">
+              <p class="kpi-label">Pedidos</p>
+              <p class="kpi-value" id="kpi-pedidos">0</p>
+              <p class="kpi-sub">Transacciones del día</p>
+            </div>
+            <div class="kpi-card">
+              <p class="kpi-label">Ticket Promedio</p>
+              <p class="kpi-value" id="kpi-promedio">$0</p>
+              <p class="kpi-sub">Por cliente</p>
+            </div>
+            <div class="kpi-card">
+              <p class="kpi-label">Estado Caja</p>
+              <p class="kpi-value" style="font-size:1.5rem;color:#4caf50;" id="kpi-estado">ABIERTA</p>
+              <p class="kpi-sub">Turno activo</p>
+            </div>
+          </div>
+          <div class="admin-card">
+            <p class="admin-card-title">Últimas Transacciones</p>
+            <table class="admin-table">
+              <thead>
+                <tr>
+                  <th>Hora</th><th>Items</th><th>Pago</th><th>Total</th><th>Estado</th>
+                </tr>
+              </thead>
+              <tbody id="transactions-tbody">
+                <tr><td colspan="5" style="color:var(--muted);text-align:center;padding:2rem;">Sin transacciones aún</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- CAJA -->
+        <div class="admin-section" id="sec-caja">
+          <div class="admin-header">
+            <h2 class="admin-page-title">CAJA</h2>
+            <button class="admin-btn danger" onclick="clearTicket()">🗑 Limpiar</button>
+          </div>
+          <div class="caja-layout">
+            <div>
+              <div class="caja-cats" id="caja-cats"></div>
+              <div class="product-grid" id="product-grid"></div>
+            </div>
+            <div class="ticket">
+              <div class="ticket-title">🧾 CUENTA</div>
+              <div class="ticket-items" id="ticket-items">
+                <p class="ticket-empty">Agrega productos →</p>
+              </div>
+              <div class="ticket-total">
+                <span class="ticket-total-label">TOTAL</span>
+                <span class="ticket-total-value" id="ticket-total">$0</span>
+              </div>
+              <div class="pay-methods">
+                <button class="pay-btn active selected" id="pay-efectivo" onclick="selectPay('Efectivo')">💵 Efectivo</button>
+                <button class="pay-btn" id="pay-tarjeta" onclick="selectPay('Tarjeta')">💳 Tarjeta</button>
+                <button class="pay-btn" id="pay-nequi" onclick="selectPay('Nequi')">📱 Nequi</button>
+                <button class="pay-btn" id="pay-transferencia" onclick="selectPay('Transferencia')">🏦 Transf.</button>
+              </div>
+              <button class="cobrar-btn" onclick="cobrar()">COBRAR</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- BANNERS EDITOR -->
+        <div class="admin-section" id="sec-banners">
+          <div class="admin-header">
+            <h2 class="admin-page-title">BANNERS</h2>
+          </div>
+          <div class="admin-card">
+            <p class="admin-card-title">Hero Principal</p>
+            <div class="form-row">
+              <div class="form-group">
+                <label class="admin-label">Título Hero</label>
+                <input class="admin-input" id="ed-hero-title" value="ÁNGELES CAFÉ">
+              </div>
+              <div class="form-group">
+                <label class="admin-label">Subtítulo</label>
+                <input class="admin-input" id="ed-hero-subtitle" value="Bar · Rock · Vida Nocturna">
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="admin-label">Pretítulo</label>
+              <input class="admin-input" id="ed-hero-pretitle" value="Bogotá, Colombia · Desde 2009">
+            </div>
+            <button class="admin-btn" onclick="saveHero()">Guardar Hero</button>
+          </div>
+          <div class="banner-editor-grid" id="banner-editor-grid"></div>
+        </div>
+
+        <!-- EVENTOS -->
+        <div class="admin-section" id="sec-eventos">
+          <div class="admin-header">
+            <h2 class="admin-page-title">EVENTOS</h2>
+            <button class="admin-btn" onclick="openEventModal()">+ Nuevo Evento</button>
+          </div>
+          <div class="admin-card">
+            <table class="admin-table">
+              <thead>
+                <tr><th>Fecha</th><th>Evento</th><th>Precio</th><th>Estado</th><th>Acciones</th></tr>
+              </thead>
+              <tbody id="events-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- PRODUCTOS -->
+        <div class="admin-section" id="sec-productos">
+          <div class="admin-header">
+            <h2 class="admin-page-title">PRODUCTOS</h2>
+            <button class="admin-btn" onclick="openProductModal()">+ Nuevo Producto</button>
+          </div>
+          <div class="admin-card">
+            <table class="admin-table">
+              <thead>
+                <tr><th>Producto</th><th>Categoría</th><th>Precio</th><th>Estado</th><th>Acciones</th></tr>
+              </thead>
+              <tbody id="products-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- RESEÑAS -->
+        <div class="admin-section" id="sec-resenas">
+          <div class="admin-header">
+            <h2 class="admin-page-title">RESEÑAS</h2>
+            <button class="admin-btn" onclick="openReviewModal()">+ Nueva Reseña</button>
+          </div>
+          <div class="admin-card">
+            <table class="admin-table">
+              <thead>
+                <tr><th>Autor</th><th>Estrellas</th><th>Fuente</th><th>Acciones</th></tr>
+              </thead>
+              <tbody id="reviews-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+
+      </main>
+    </div>
+  </div>
+</div><!-- /view-admin -->
+
+<!-- ═══════════════════ MODALS ═══════════════════ -->
+<!-- Banner Modal -->
+<div class="modal-overlay" id="modal-banner">
+  <div class="modal">
+    <h3 class="modal-title">EDITAR BANNER</h3>
+    <input type="hidden" id="modal-banner-idx">
+    <div class="form-group">
+      <label class="admin-label">Título</label>
+      <input class="admin-input" id="modal-banner-title">
+    </div>
+    <div class="form-group">
+      <label class="admin-label">Descripción</label>
+      <input class="admin-input" id="modal-banner-desc">
+    </div>
+    <div class="form-group">
+      <label class="admin-label">URL de Imagen (Unsplash u otro)</label>
+      <input class="admin-input" id="modal-banner-img" placeholder="https://images.unsplash.com/...">
+    </div>
+    <div class="modal-actions">
+      <button class="admin-btn outline" onclick="closeModal('modal-banner')">Cancelar</button>
+      <button class="admin-btn" onclick="saveBanner()">Guardar</button>
+    </div>
+  </div>
+</div>
+
+<!-- Evento Modal -->
+<div class="modal-overlay" id="modal-evento">
+  <div class="modal">
+    <h3 class="modal-title">NUEVO EVENTO</h3>
+    <div class="form-row">
+      <div class="form-group">
+        <label class="admin-label">Día</label>
+        <input class="admin-input" id="ev-dia" placeholder="15">
+      </div>
+      <div class="form-group">
+        <label class="admin-label">Mes</label>
+        <input class="admin-input" id="ev-mes" placeholder="Jul">
+      </div>
+    </div>
+    <div class="form-group">
+      <label class="admin-label">Nombre del Evento</label>
+      <input class="admin-input" id="ev-nombre">
+    </div>
+    <div class="form-group">
+      <label class="admin-label">Descripción</label>
+      <input class="admin-input" id="ev-desc">
+    </div>
+    <div class="form-group">
+      <label class="admin-label">Precio (ej: $20.000 o GRATIS)</label>
+      <input class="admin-input" id="ev-precio">
+    </div>
+    <div class="modal-actions">
+      <button class="admin-btn outline" onclick="closeModal('modal-evento')">Cancelar</button>
+      <button class="admin-btn" onclick="saveEvento()">Agregar</button>
+    </div>
+  </div>
+</div>
+
+<!-- Producto Modal -->
+<div class="modal-overlay" id="modal-producto">
+  <div class="modal">
+    <h3 class="modal-title">NUEVO PRODUCTO</h3>
+    <div class="form-group">
+      <label class="admin-label">Nombre</label>
+      <input class="admin-input" id="prod-nombre">
+    </div>
+    <div class="form-row">
+      <div class="form-group">
+        <label class="admin-label">Categoría</label>
+        <select class="admin-input" id="prod-cat">
+          <option>Café</option><option>Cócteles</option><option>Cervezas</option>
+          <option>Licores</option><option>Snacks</option><option>Bebidas Frías</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label class="admin-label">Precio (COP)</label>
+        <input class="admin-input" id="prod-precio" type="number" placeholder="15000">
+      </div>
+    </div>
+    <div class="modal-actions">
+      <button class="admin-btn outline" onclick="closeModal('modal-producto')">Cancelar</button>
+      <button class="admin-btn" onclick="saveProducto()">Agregar</button>
+    </div>
+  </div>
+</div>
+
+<!-- Reseña Modal -->
+<div class="modal-overlay" id="modal-resena">
+  <div class="modal">
+    <h3 class="modal-title">NUEVA RESEÑA</h3>
+    <div class="form-row">
+      <div class="form-group">
+        <label class="admin-label">Autor</label>
+        <input class="admin-input" id="rev-autor">
+      </div>
+      <div class="form-group">
+        <label class="admin-label">Fuente</label>
+        <input class="admin-input" id="rev-fuente" placeholder="Google Reviews">
+      </div>
+    </div>
+    <div class="form-group">
+      <label class="admin-label">Estrellas (1-5)</label>
+      <input class="admin-input" id="rev-estrellas" type="number" min="1" max="5" value="5">
+    </div>
+    <div class="form-group">
+      <label class="admin-label">Comentario</label>
+      <textarea class="admin-input" id="rev-texto" rows="3" style="resize:vertical;"></textarea>
+    </div>
+    <div class="modal-actions">
+      <button class="admin-btn outline" onclick="closeModal('modal-resena')">Cancelar</button>
+      <button class="admin-btn" onclick="saveResena()">Publicar</button>
+    </div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<script>
+// ════════════════════════════════════════════
+//  STATE
+// ════════════════════════════════════════════
+let products = [
+  {id:1,name:'Espresso',cat:'Café',price:6500,active:true},
+  {id:2,name:'Americano',cat:'Café',price:7000,active:true},
+  {id:3,name:'Cappuccino',cat:'Café',price:9000,active:true},
+  {id:4,name:'Latte',cat:'Café',price:9500,active:true},
+  {id:5,name:'Dark Angel',cat:'Cócteles',price:28000,active:true},
+  {id:6,name:'Sangre Negra',cat:'Cócteles',price:32000,active:true},
+  {id:7,name:'Mojito Rock',cat:'Cócteles',price:25000,active:true},
+  {id:8,name:'Stout Artesanal',cat:'Cervezas',price:18000,active:true},
+  {id:9,name:'IPA Local',cat:'Cervezas',price:16000,active:true},
+  {id:10,name:'Pale Ale',cat:'Cervezas',price:15000,active:true},
+  {id:11,name:'Whiskey Doble',cat:'Licores',price:35000,active:true},
+  {id:12,name:'Nachos',cat:'Snacks',price:22000,active:true},
+];
+
+let events = [
+  {id:1,dia:'14',mes:'Jun',nombre:'Noche de Blues & Rock Clásico',desc:'The Void Machines + DJ Sombra · Puertas: 8PM',precio:'$20.000',free:false},
+  {id:2,dia:'21',mes:'Jun',nombre:'Open Mic - Solsticio de Rock',desc:'Noche abierta para artistas locales · Puertas: 7PM',precio:'GRATIS',free:true},
+  {id:3,dia:'28',mes:'Jun',nombre:'Tributando a Led Zeppelin',desc:'Zeppelin Reborn · Show de 3 horas · Puertas: 9PM',precio:'$35.000',free:false},
+];
+
+let reviews = [
+  {id:1,autor:'Carlos Rodríguez',fuente:'Google Reviews',estrellas:5,texto:'El mejor bar rock de Bogotá sin duda. El ambiente es increíble, la música en vivo es de primera y el café es espectacular.'},
+  {id:2,autor:'Paula Morales',fuente:'TripAdvisor',estrellas:5,texto:'Fui por primera vez en un concierto de blues y quedé enamorada. La atención del personal es excelente y los cócteles son muy creativos.'},
+  {id:3,autor:'Jorge Valencia',fuente:'Google Reviews',estrellas:5,texto:'Un lugar con alma. Aquí el rock no es decoración, es religión. Las noches de viernes son legendarias.'},
+];
+
+let banners = [
+  {title:'ROCK EN VIVO',desc:'Bandas locales e internacionales cada fin de semana',img:'https://images.unsplash.com/photo-1470225620780-dba8ba36b745?w=900&q=80'},
+  {title:'BAR COMPLETO',desc:'Tragos, cócteles y la mejor cerveza artesanal',img:'https://images.unsplash.com/photo-1559181567-c3190ca9d622?w=900&q=80'},
+  {title:'CAFÉ DE ESPECIALIDAD',desc:'Granos de origen colombiano, preparados con amor',img:'https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=900&q=80'},
+];
+
+let ticket = [];
+let payMethod = 'Efectivo';
+let transactions = [];
+let dailySales = 0;
+let selectedCat = 'Todos';
+
+// ════════════════════════════════════════════
+//  VIEW CONTROL
+// ════════════════════════════════════════════
+function showView(v) {
+  document.querySelectorAll('.view').forEach(el => el.classList.remove('active'));
+  document.getElementById('view-'+v).classList.add('active');
+  if(v==='admin') { refreshAdmin(); }
+}
+
+function switchAdmin(sec) {
+  document.querySelectorAll('.admin-section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.sidebar-link').forEach(s => s.classList.remove('active'));
+  document.getElementById('sec-'+sec).classList.add('active');
+  event.currentTarget.classList.add('active');
+  if(sec==='caja') renderCaja();
+  if(sec==='banners') renderBannersEditor();
+  if(sec==='productos') renderProductsTable();
+  if(sec==='eventos') renderEventsTable();
+  if(sec==='resenas') renderReviewsTable();
+}
+
+function refreshAdmin() {
+  updateKPIs();
+  renderTransactions();
+}
+
+// ════════════════════════════════════════════
+//  CAJA
+// ════════════════════════════════════════════
+function renderCaja() {
+  const cats = ['Todos',...new Set(products.filter(p=>p.active).map(p=>p.cat))];
+  const catsEl = document.getElementById('caja-cats');
+  catsEl.innerHTML = cats.map(c =>
+    `<button class="cat-btn${c===selectedCat?' active':''}" onclick="filterCat('${c}')">${c}</button>`
+  ).join('');
+  renderProductGrid();
+}
+
+function filterCat(cat) {
+  selectedCat = cat;
+  renderCaja();
+}
+
+function renderProductGrid() {
+  const filtered = products.filter(p => p.active && (selectedCat==='Todos' || p.cat===selectedCat));
+  document.getElementById('product-grid').innerHTML = filtered.map(p =>
+    `<button class="product-btn" onclick="addToTicket(${p.id})">
+      <div class="product-btn-cat">${p.cat}</div>
+      <div class="product-btn-name">${p.name}</div>
+      <div class="product-btn-price">${fmtCOP(p.price)}</div>
+    </button>`
+  ).join('');
+}
+
+function addToTicket(id) {
+  const prod = products.find(p=>p.id===id);
+  const existing = ticket.find(t=>t.id===id);
+  if(existing) existing.qty++;
+  else ticket.push({...prod, qty:1});
+  renderTicket();
+}
+
+function changeQty(id, delta) {
+  const item = ticket.find(t=>t.id===id);
+  if(!item) return;
+  item.qty += delta;
+  if(item.qty <= 0) ticket = ticket.filter(t=>t.id!==id);
+  renderTicket();
+}
+
+function renderTicket() {
+  const container = document.getElementById('ticket-items');
+  if(!ticket.length) {
+    container.innerHTML = '<p class="ticket-empty">Agrega productos →</p>';
+    document.getElementById('ticket-total').textContent = '$0';
+    return;
+  }
+  container.innerHTML = ticket.map(t =>
+    `<div class="ticket-item">
+      <span class="ticket-item-name">${t.name}</span>
+      <span class="ticket-item-qty">
+        <button class="qty-btn" onclick="changeQty(${t.id},-1)">−</button>
+        ${t.qty}
+        <button class="qty-btn" onclick="changeQty(${t.id},1)">+</button>
+      </span>
+      <span class="ticket-item-price">${fmtCOP(t.price*t.qty)}</span>
+    </div>`
+  ).join('');
+  const total = ticket.reduce((s,t)=>s+t.price*t.qty,0);
+  document.getElementById('ticket-total').textContent = fmtCOP(total);
+}
+
+function clearTicket() { ticket = []; renderTicket(); }
+
+function selectPay(method) {
+  payMethod = method;
+  document.querySelectorAll('.pay-btn').forEach(b => b.classList.remove('selected'));
+  const map = {Efectivo:'pay-efectivo',Tarjeta:'pay-tarjeta',Nequi:'pay-nequi',Transferencia:'pay-transferencia'};
+  document.getElementById(map[method]).classList.add('selected');
+}
+
+function cobrar() {
+  if(!ticket.length) { showToast('⚠ Agrega productos primero'); return; }
+  const total = ticket.reduce((s,t)=>s+t.price*t.qty,0);
+  const now = new Date();
+  const hora = now.toTimeString().slice(0,5);
+  const items = ticket.map(t=>`${t.qty}x ${t.name}`).join(', ');
+  transactions.unshift({hora, items, pago:payMethod, total, id: Date.now()});
+  dailySales += total;
+  ticket = [];
+  renderTicket();
+  updateKPIs();
+  renderTransactions();
+  showToast(`✓ Cobrado ${fmtCOP(total)} — ${payMethod}`);
+}
+
+function updateKPIs() {
+  document.getElementById('kpi-ventas').textContent = fmtCOP(dailySales);
+  document.getElementById('kpi-pedidos').textContent = transactions.length;
+  document.getElementById('kpi-promedio').textContent = transactions.length ? fmtCOP(Math.round(dailySales/transactions.length)) : '$0';
+}
+
+function renderTransactions() {
+  const tbody = document.getElementById('transactions-tbody');
+  if(!transactions.length) {
+    tbody.innerHTML = '<tr><td colspan="5" style="color:var(--muted);text-align:center;padding:2rem;">Sin transacciones aún</td></tr>';
+    return;
+  }
+  tbody.innerHTML = transactions.slice(0,10).map(t =>
+    `<tr>
+      <td>${t.hora}</td>
+      <td style="max-width:220px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${t.items}</td>
+      <td>${t.pago}</td>
+      <td style="color:var(--accent);font-weight:600;">${fmtCOP(t.total)}</td>
+      <td><span class="status-badge open">OK</span></td>
+    </tr>`
+  ).join('');
+}
+
+// ════════════════════════════════════════════
+//  BANNERS
+// ════════════════════════════════════════════
+function renderBannersEditor() {
+  const container = document.getElementById('banner-editor-grid');
+  container.innerHTML = banners.map((b,i) =>
+    `<div class="admin-card">
+      <p class="admin-card-title">Banner ${i+1}</p>
+      <div class="banner-preview">
+        <img src="${b.img}" alt="">
+        <div class="banner-preview-text">
+          <h4>${b.title}</h4>
+          <p>${b.desc}</p>
+        </div>
+      </div>
+      <div style="margin-top:1rem;">
+        <button class="admin-btn" onclick="openBannerModal(${i})">✎ Editar</button>
+      </div>
+    </div>`
+  ).join('');
+}
+
+function openBannerModal(idx) {
+  const b = banners[idx];
+  document.getElementById('modal-banner-idx').value = idx;
+  document.getElementById('modal-banner-title').value = b.title;
+  document.getElementById('modal-banner-desc').value = b.desc;
+  document.getElementById('modal-banner-img').value = b.img;
+  openModal('modal-banner');
+}
+
+function saveBanner() {
+  const idx = +document.getElementById('modal-banner-idx').value;
+  banners[idx].title = document.getElementById('modal-banner-title').value;
+  banners[idx].desc = document.getElementById('modal-banner-desc').value;
+  banners[idx].img = document.getElementById('modal-banner-img').value;
+  // Update site banners
+  document.getElementById(`b${idx}-title`).textContent = banners[idx].title;
+  document.getElementById(`b${idx}-desc`).textContent = banners[idx].desc;
+  document.querySelector(`#banner-${idx} img`).src = banners[idx].img;
+  renderBannersEditor();
+  closeModal('modal-banner');
+  showToast('✓ Banner actualizado');
+}
+
+function saveHero() {
+  document.getElementById('hero-title').innerHTML = document.getElementById('ed-hero-title').value.replace('CAFÉ','<span>CAFÉ</span>');
+  document.getElementById('hero-subtitle').textContent = document.getElementById('ed-hero-subtitle').value;
+  document.getElementById('hero-pretitle').textContent = document.getElementById('ed-hero-pretitle').value;
+  showToast('✓ Hero actualizado');
+}
+
+// ════════════════════════════════════════════
+//  EVENTOS
+// ════════════════════════════════════════════
+function renderEventsTable() {
+  document.getElementById('events-tbody').innerHTML = events.map(e =>
+    `<tr>
+      <td>${e.dia} ${e.mes}</td>
+      <td>${e.nombre}</td>
+      <td style="color:var(--accent);">${e.precio}</td>
+      <td><span class="status-badge open">Activo</span></td>
+      <td><button class="admin-btn danger" style="padding:0.3rem 0.7rem;font-size:0.75rem;" onclick="deleteEvent(${e.id})">✕</button></td>
+    </tr>`
+  ).join('');
+}
+
+function openEventModal() { openModal('modal-evento'); }
+
+function saveEvento() {
+  const e = {
+    id: Date.now(),
+    dia: document.getElementById('ev-dia').value,
+    mes: document.getElementById('ev-mes').value,
+    nombre: document.getElementById('ev-nombre').value,
+    desc: document.getElementById('ev-desc').value,
+    precio: document.getElementById('ev-precio').value,
+    free: document.getElementById('ev-precio').value.toUpperCase()==='GRATIS'
+  };
+  if(!e.nombre) { showToast('⚠ Ingresa un nombre'); return; }
+  events.push(e);
+  // Also update site events list
+  updateSiteEvents();
+  renderEventsTable();
+  closeModal('modal-evento');
+  showToast('✓ Evento agregado');
+}
+
+function deleteEvent(id) {
+  events = events.filter(e=>e.id!==id);
+  updateSiteEvents();
+  renderEventsTable();
+  showToast('Evento eliminado');
+}
+
+function updateSiteEvents() {
+  const list = document.getElementById('events-list');
+  list.innerHTML = events.map(e =>
+    `<div class="event-item">
+      <div class="event-date"><div class="event-day">${e.dia}</div><div class="event-month">${e.mes}</div></div>
+      <div class="event-info">
+        <h4>${e.nombre}</h4>
+        <p>${e.desc}</p>
+      </div>
+      <span class="event-tag${e.free?' free':''}">${e.precio}</span>
+    </div>`
+  ).join('');
+}
+
+// ════════════════════════════════════════════
+//  PRODUCTOS
+// ════════════════════════════════════════════
+function renderProductsTable() {
+  document.getElementById('products-tbody').innerHTML = products.map(p =>
+    `<tr>
+      <td>${p.name}</td>
+      <td>${p.cat}</td>
+      <td style="color:var(--accent);">${fmtCOP(p.price)}</td>
+      <td>
+        <span class="status-badge ${p.active?'open':'closed'}">${p.active?'Activo':'Inactivo'}</span>
+      </td>
+      <td style="display:flex;gap:0.5rem;">
+        <button class="admin-btn outline" style="padding:0.3rem 0.7rem;font-size:0.75rem;" onclick="toggleProduct(${p.id})">${p.active?'Desactivar':'Activar'}</button>
+        <button class="admin-btn danger" style="padding:0.3rem 0.7rem;font-size:0.75rem;" onclick="deleteProduct(${p.id})">✕</button>
+      </td>
+    </tr>`
+  ).join('');
+}
+
+function openProductModal() { openModal('modal-producto'); }
+
+function saveProducto() {
+  const p = {
+    id: Date.now(),
+    name: document.getElementById('prod-nombre').value,
+    cat: document.getElementById('prod-cat').value,
+    price: +document.getElementById('prod-precio').value,
+    active: true
+  };
+  if(!p.name||!p.price) { showToast('⚠ Completa los campos'); return; }
+  products.push(p);
+  renderProductsTable();
+  closeModal('modal-producto');
+  showToast('✓ Producto agregado');
+}
+
+function toggleProduct(id) {
+  const p = products.find(p=>p.id===id);
+  if(p) p.active = !p.active;
+  renderProductsTable();
+}
+
+function deleteProduct(id) {
+  products = products.filter(p=>p.id!==id);
+  renderProductsTable();
+}
+
+// ════════════════════════════════════════════
+//  RESEÑAS
+// ════════════════════════════════════════════
+function renderReviewsTable() {
+  document.getElementById('reviews-tbody').innerHTML = reviews.map(r =>
+    `<tr>
+      <td>${r.autor}</td>
+      <td style="color:var(--accent);">${'★'.repeat(r.estrellas)}</td>
+      <td>${r.fuente}</td>
+      <td><button class="admin-btn danger" style="padding:0.3rem 0.7rem;font-size:0.75rem;" onclick="deleteReview(${r.id})">✕</button></td>
+    </tr>`
+  ).join('');
+}
+
+function openReviewModal() { openModal('modal-resena'); }
+
+function saveResena() {
+  const r = {
+    id: Date.now(),
+    autor: document.getElementById('rev-autor').value,
+    fuente: document.getElementById('rev-fuente').value || 'Google Reviews',
+    estrellas: +document.getElementById('rev-estrellas').value,
+    texto: document.getElementById('rev-texto').value
+  };
+  if(!r.autor||!r.texto) { showToast('⚠ Completa los campos'); return; }
+  reviews.push(r);
+  updateSiteReviews();
+  renderReviewsTable();
+  closeModal('modal-resena');
+  showToast('✓ Reseña publicada');
+}
+
+function deleteReview(id) {
+  reviews = reviews.filter(r=>r.id!==id);
+  updateSiteReviews();
+  renderReviewsTable();
+}
+
+function updateSiteReviews() {
+  const colors = ['var(--accent2)','var(--accent)','#4caf50','#2196f3','#9c27b0'];
+  document.getElementById('reviews-grid').innerHTML = reviews.map((r,i) => {
+    const initials = r.autor.split(' ').map(w=>w[0]).join('').slice(0,2).toUpperCase();
+    const color = colors[i % colors.length];
+    return `<div class="review-card">
+      <div class="review-big-quote">"</div>
+      <div class="review-stars">${'★'.repeat(r.estrellas)}${'☆'.repeat(5-r.estrellas)}</div>
+      <p class="review-text">${r.texto}</p>
+      <div class="review-author">
+        <div class="review-avatar" style="background:${color};color:${i===1?'var(--black)':'#fff'}">${initials}</div>
+        <div>
+          <p class="review-author-name">${r.autor}</p>
+          <p class="review-source">${r.fuente}</p>
+        </div>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+// ════════════════════════════════════════════
+//  HELPERS
+// ════════════════════════════════════════════
+function fmtCOP(n) {
+  return '$'+n.toLocaleString('es-CO');
+}
+
+function openModal(id) { document.getElementById(id).classList.add('open'); }
+function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'), 3000);
+}
+
+// Close modals on overlay click
+document.querySelectorAll('.modal-overlay').forEach(o => {
+  o.addEventListener('click', function(e) {
+    if(e.target===this) this.classList.remove('open');
+  });
+});
+</script>
+</body>
+</html>
